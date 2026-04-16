@@ -1,0 +1,20 @@
+\subsection{The Fakeddit Benchmark}
+
+Fakeddit is one of the largest multimodal fake news datasets, containing text-image pairs
+with labels for fake and real content~\cite{nakamura2019fakeddit}.
+
+For this work, a balanced subset of 15,000 samples is used.
+
+\subsection{Data Preprocessing}
+
+\subsubsection{Text}
+
+Text is cleaned, normalized, and tokenized using DistilBERT tokenizer.
+
+\subsubsection{Image}
+
+Images are resized to $224 \times 224$, normalized, and augmented.
+
+\subsubsection{Dataset Split}
+
+Data is split into training (70\%), validation (15\%), and test (15\%).

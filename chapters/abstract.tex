@@ -1,0 +1,32 @@
+\noindent
+The proliferation of digitally mediated information has made the reliable identification of
+fabricated news one of the most consequential challenges of contemporary computational
+research. Traditional approaches to fake news detection have relied almost exclusively on
+textual analysis, exploiting lexical and syntactic features to distinguish authentic reports
+from deliberately deceptive content. However, a substantial portion of modern
+misinformation is composed of carefully paired misleading text and manipulated or
+out-of-context imagery, and text-only systems are fundamentally incapable of capturing
+this visual dimension of deception. This chapter presents \textit{MultiSense}, a
+multimodal fake news detection architecture that jointly processes both the textual and
+visual components of news items. The textual branch employs a fine-tuned
+DistilBERT~\cite{sanh2019distilbert} encoder augmented by six linguistically motivated
+indicator scores, namely the all-capitals ratio, lack of attribution, emotional
+manipulation, absence of statistical evidence, absence of credible institutional
+references, and sensationalism. The visual branch combines a ResNet-50~\cite{he2016deep}
+convolutional network with metadata-based scoring and an editing-artefact detection
+module to assess image authenticity. Feature vectors produced by the two branches are
+concatenated into a 2816-dimensional representation and passed through a three-layer
+fully connected mismatch classifier. Experiments on a 15,000-sample balanced subset of
+the Fakeddit~\cite{nakamura2019fakeddit} benchmark demonstrate that the proposed
+multimodal system achieves 90.23\% accuracy, 90.65\% precision, 89.87\% recall, and an
+F1 score of 90.26\%, outperforming the text-only baseline by approximately 4.9 percentage
+points and the image-only baseline by 3.2 percentage points. The chapter also describes
+the deployment of the trained system as a live web application and situates the work within
+the broader paradigm of agentic intelligence, in which large language models and
+multimodal encoders are harnessed as goal-directed components of automated
+information-verification pipelines.
+
+\medskip
+\noindent\textbf{Keywords:} fake news detection, multimodal learning, DistilBERT, ResNet-50,
+feature fusion, misinformation, agentic AI, large language models, Fakeddit, image
+authenticity.

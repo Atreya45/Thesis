@@ -1,0 +1,162 @@
+The MultiSense architecture comprises three largely independent components: a
+text-analysis module, an image-analysis module, and a multimodal fusion classifier. In
+addition to serving as sub-components of the multimodal model, the text and image
+modules can each operate independently, which allows the system to be deployed in
+scenarios where only one modality is available.
+
+\subsection{Text Analysis Module}
+
+\subsubsection{Design Philosophy}
+
+Rather than treating fake news classification purely as a sequence-labelling problem
+and delegating all feature extraction to the transformer encoder, the text module
+adopts a hybrid strategy that combines transformer-derived representations with six
+hand-designed, interpretable indicator scores. Each indicator captures a distinct
+rhetorical or stylistic pattern that domain expertise and empirical observation suggest
+is systematically more prevalent in fabricated content than in legitimate reporting.
+The motivation for this hybrid design is twofold. First, interpretability: a user who
+receives a prediction accompanied by a breakdown of which indicator scores were
+elevated can form a more informed judgement than one who receives only a black-box
+probability score. Second, robustness: transformer models are susceptible to
+distribution shift between training and deployment domains, and the rule-based
+indicators provide a complementary signal that is less sensitive to out-of-domain
+vocabulary.
+
+\subsubsection{Indicator Score Definitions}
+
+\paragraph{All-Capitals Ratio.}
+
+The tendency to use uppercase letters for emphasis is a recognised stylistic marker of
+tabloid and sensationalist writing. The all-capitals ratio $S_{\text{caps}}$ is defined as:
+
+\begin{equation}
+S_{\text{caps}} = \min\!\left(100,\; \frac{N_{\text{caps}}}{N_{\text{words}}} \times 100\right)
+\end{equation}
+
+where $N_{\text{caps}}$ is the number of tokens consisting entirely of uppercase
+alphabetic characters and $N_{\text{words}}$ is the total token count after removing
+punctuation-only tokens.
+
+\paragraph{Absence of Attribution.}
+
+Credible journalism attributes its claims to named sources. The attribution confidence
+score $c_{\text{attr}}$ is computed as a weighted combination of three sub-signals: the
+presence of attribution keywords (e.g., \textit{according to}, \textit{reported by},
+\textit{confirmed}), the detection of named entities (persons, organisations) using a
+named-entity recognition tagger, and the presence of entries from a curated whitelist of
+trusted news organisations including BBC, Reuters, AP, and ISRO. The attribution
+absence score is then:
+
+\begin{equation}
+S_{\text{attr}} = (1 - c_{\text{attr}}) \times 100
+\end{equation}
+
+\paragraph{Absence of Statistical Evidence.}
+
+Legitimate reporting tends to include quantitative evidence. The statistical-evidence
+absence score $S_{\text{stat}}$ is:
+
+\begin{equation}
+S_{\text{stat}} = \left(1 - \min\!\left(1,\; \frac{N_{\text{numeric}}}{N_{\text{tokens}}} \times 5\right)\right) \times 100
+\end{equation}
+
+where $N_{\text{numeric}}$ counts tokens that contain at least one digit character. The
+scaling factor of 5 reflects the observation that real news articles typically devote
+approximately 15--20\% of their tokens to numerical content.
+
+\paragraph{Absence of Institutional Credibility.}
+
+A complementary credibility indicator checks for references to credible governmental,
+academic, or scientific institutions such as WHO, CDC, ISRO, NASA, and peer-reviewed
+journals. Each match reduces the credibility-absence score.
+
+\paragraph{Emotional Manipulation and Sensationalism.}
+
+These two closely related indicators are estimated jointly using a DistilBERT-based
+multi-label classifier fine-tuned on the Fakeddit dataset.
+
+\begin{equation}
+S_{\text{emo}} = p_{\text{emo}} \times 100, \qquad S_{\text{sens}} = p_{\text{sens}} \times 100
+\end{equation}
+
+\subsubsection{Final Text-Module Scoring}
+
+\begin{equation}
+S_{\text{text}} =
+\frac{S_{\text{caps}} + S_{\text{attr}} + S_{\text{stat}} + S_{\text{cred}} + S_{\text{emo}} + S_{\text{sens}}}{6}
+\end{equation}
+
+---
+
+\subsection{Image Analysis Module}
+
+\subsubsection{ResNet-50 Manipulation Score}
+
+The image-analysis module employs ResNet-50 as the primary visual feature extractor.
+
+\begin{equation}
+S_{\text{manip}} = p_{\text{manip}} \times 100
+\end{equation}
+
+\subsubsection{EXIF Metadata Score}
+
+The metadata scoring module assigns penalties:
+
+\begin{itemize}
+\item Missing metadata (+40)
+\item Editing software detected (+40)
+\item Suspicious timestamp (+20)
+\end{itemize}
+
+\subsubsection{Editing Artefact Detection (EAD)}
+
+\begin{equation}
+S_{\text{EAD}} = \min(100,\; r \times \kappa)
+\end{equation}
+
+\subsubsection{Final Image Score}
+
+\begin{equation}
+S_{\text{image}} =
+\frac{S_{\text{manip}} + S_{\text{meta}} + S_{\text{EAD}}}{3}
+\end{equation}
+
+---
+
+\subsection{Multimodal Fusion Architecture}
+
+\subsubsection{Feature Extraction}
+
+\begin{equation}
+\mathbf{e}^T_i = \text{DistilBERT}(t_i) \in \mathbb{R}^{768}
+\end{equation}
+
+\begin{equation}
+\mathbf{e}^V_i = \text{ResNet50}(v_i) \in \mathbb{R}^{2048}
+\end{equation}
+
+\subsubsection{Fusion Layer}
+
+\begin{equation}
+\mathbf{e}^M_i =
+\left[\mathbf{e}^T_i \;\|\; \mathbf{e}^V_i\right] \in \mathbb{R}^{2816}
+\end{equation}
+
+\subsubsection{Mismatch Classifier}
+
+\begin{align}
+\mathbf{h}_1 &= \text{ReLU}(W_1 \mathbf{e}^M_i + \mathbf{b}_1), \\
+\mathbf{h}_2 &= \text{ReLU}(W_2 \mathbf{h}_1 + \mathbf{b}_2), \\
+p_{\text{mismatch}} &= \sigma(W_3 \mathbf{h}_2 + b_3)
+\end{align}
+
+\begin{equation}
+S_{\text{mismatch}} = p_{\text{mismatch}} \times 100
+\end{equation}
+
+\subsubsection{Final Multimodal Score}
+
+\begin{equation}
+S_{\text{final}} =
+\frac{S_{\text{text}} + S_{\text{image}} + S_{\text{mismatch}}}{3}
+\end{equation}

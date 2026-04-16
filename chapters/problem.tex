@@ -1,0 +1,16 @@
+Let $\mathcal{D} = \{(t_i, v_i, y_i)\}_{i=1}^{N}$ denote a dataset of $N$ news items,
+where $t_i$ is the textual component, $v_i$ is the associated image, and $y_i$ is the label.
+
+\begin{equation}
+f: \mathcal{T} \times \mathcal{V} \rightarrow [0, 1]
+\end{equation}
+
+Three approaches are considered:
+
+\begin{itemize}
+\item Text-only: $f_T(t_i)$
+\item Image-only: $f_V(v_i)$
+\item Multimodal: $f_M(t_i, v_i)$
+\end{itemize}
+
+The hypothesis is that multimodal systems capture cross-modal inconsistencies.

@@ -1,0 +1,98 @@
+\subsection{Main Results}
+
+Table~\ref{tab:main_results} shows how the three versions of the system perform on a test set of 2,250 samples.
+
+\begin{table}[H]
+  \centering
+  \caption{Performance comparison of unimodal and multimodal models on the Fakeddit test set.}
+  \label{tab:main_results}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Model} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1 (\%)} & \textbf{Accuracy (\%)} \\
+    \midrule
+    Text-Based               & 85.62 & 84.99 & 85.30 & 85.32 \\
+    Image-Based (ResNet-50)  & 87.63 & 86.53 & 87.08 & 87.03 \\
+    \textbf{Multimodal (Proposed)} & \textbf{90.65} & \textbf{89.87} & \textbf{90.26} & \textbf{90.23} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The multimodal model performs the best reaching an accuracy of 90.23\%.
+
+\subsection{Confusion Matrices}
+
+\begin{table}[H]
+  \centering
+  \caption{Confusion matrices on the Fakeddit test set.}
+  \label{tab:confusion}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Model} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN} \\
+    \midrule
+    Text-Based    & 1280 & 1279 & 226 & 215 \\
+    Image-Based   & 1311 & 1300 & 204 & 185 \\
+    Multimodal    & 1357 & 1350 & 153 & 140 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Inference Latency}
+
+\begin{table}[H]
+  \centering
+  \caption{Step-by-step inference time for the multimodal module.}
+  \label{tab:latency_mm}
+  \begin{tabular}{clr}
+    \toprule
+    \textbf{Step} & \textbf{Operation} & \textbf{Avg.\ Time} \\
+    \midrule
+    1 & DistilBERT embedding     & 80 ms \\
+    2 & ResNet-50 embedding      & 220 ms \\
+    3 & Fusion classifier        & 10 ms \\
+    4 & Text-only fake score     & 150 ms \\
+    5 & Image-only fake score    & 283 ms \\
+    6 & API and JSON response    & 20 ms \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Total}} & \textbf{763 ms} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Comparison with Prior Work}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparison with related multimodal fake news detection systems.}
+  \label{tab:comparison_lit}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Model} & \textbf{Dataset} & \textbf{Accuracy (\%)} & \textbf{F1 (\%)} \\
+    \midrule
+    Alonso-Bartolomé \& Segura-Bedmar  & Fakeddit & 87.00 & -- \\
+    Setiawan et al.                    & Fakeddit & 83.00 & -- \\
+    Uppada                             & Fakeddit & 91.94 & 93.00 \\
+    \textbf{MultiSense (Proposed)}     & \textbf{Fakeddit} & \textbf{90.23} & \textbf{90.26} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Ablation Study}
+
+\begin{table}[H]
+  \centering
+  \caption{Ablation study results.}
+  \label{tab:ablation}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Configuration} & \textbf{Accuracy (\%)} & \textbf{$\Delta$} \\
+    \midrule
+    Full model         & 90.23 & -- \\
+    Without EAD        & 89.41 & -0.82 \\
+    Without metadata   & 89.07 & -1.16 \\
+    Without indicators & 88.14 & -2.09 \\
+    Without mismatch   & 88.79 & -1.44 \\
+    Without image      & 85.32 & -4.91 \\
+    Without text       & 87.03 & -3.20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

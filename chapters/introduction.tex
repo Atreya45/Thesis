@@ -1,0 +1,70 @@
+The speed at which information circulates across digital networks has created an
+environment in which a fabricated story can reach millions of readers within minutes of
+being posted. Research conducted by Vosoughi et al.\ has established that false
+information spreads markedly faster through online social networks than verified content,
+and that this disparity is not primarily attributable to automated bots but to the
+voluntary sharing behaviour of human users~\cite{vosoughi2018spread}. Surveys of online
+reading behaviour consistently report that a majority of users share headlines or
+thumbnails without engaging with the underlying article or independently verifying the
+claims being made, suggesting that the emotional salience of a headline and the visual
+appeal of an accompanying image are sufficient triggers for the propagation of
+misinformation.
+
+The consequences of this dynamic are far from trivial. During the COVID-19 pandemic,
+health misinformation was widely blamed for undermining vaccination campaigns, promoting
+unproven therapies, and generating social panic~\cite{who2020infodemic}. In the
+political sphere, fabricated stories have been linked to voter suppression, interference
+in electoral processes, and the incitement of communal violence. Economic markets have
+also proved vulnerable: false reports of corporate disasters or regulatory actions have
+been shown to cause measurable short-term price movements in affected securities.
+Understanding and countering the mechanisms by which misinformation spreads has
+therefore become a research priority not only in computer science but across disciplines
+including journalism, public health, political science, and psychology.
+
+From a technical perspective, the predominant approach to automated fake news detection
+over the past decade has been natural language processing (NLP). Early methods drew on
+shallow features such as bag-of-words representations and term-frequency weightings
+combined with classical classifiers including support vector machines and naive Bayes
+models. The advent of deep recurrent architectures, particularly long short-term memory
+(LSTM) networks, allowed systems to model longer-range dependencies within news texts.
+More recently, the introduction of pre-trained transformer models such as BERT
+(Bidirectional Encoder Representations from Transformers)~\cite{devlin2019bert} and its
+derivatives has produced a step change in detection accuracy on standard benchmarks,
+with some systems reporting F1 scores in excess of 95\% on controlled laboratory datasets.
+
+Despite these advances, purely text-based detection systems face a fundamental
+limitation when deployed against real-world misinformation. Modern fake news frequently
+exploits the persuasive power of images: a visually striking photograph, whether
+genuinely anomalous, digitally manipulated, or simply stripped from an unrelated
+context, greatly amplifies the credibility attributed to an accompanying false headline.
+A system that analyses only the text of a post is therefore blind to one of the primary
+mechanisms through which fabricated stories achieve social traction. Furthermore, the
+semantic relationship between a headline and its image, or the lack thereof, is itself an
+important signal of deception that no unimodal system can exploit.
+
+This chapter introduces a multimodal system that addresses these limitations by jointly
+analysing the textual and visual components of social media posts. The system, referred
+to throughout as \textit{MultiSense}, draws on recent advances in pre-trained language
+models and deep convolutional networks to extract high-dimensional representations of
+both modalities, combines them through a learned fusion layer, and applies a mismatch
+classifier trained to identify semantic inconsistencies between headline and image.
+The chapter makes the following contributions:
+
+\begin{enumerate}[leftmargin=*, label=(\roman*)]
+  \item A detailed description of a six-dimensional textual indicator framework built on
+        top of a fine-tuned DistilBERT encoder, capturing both stylistic and semantic
+        cues associated with fabricated content.
+  \item An image authenticity scoring module that combines ResNet-50 manipulation
+        detection, EXIF metadata analysis, and an editing-artefact detection module to assess image authenticity.
+  \item A cross-modal mismatch classifier that learns real-world correlations between
+        textual events and their visual depictions.
+  \item Comprehensive experimental results on the Fakeddit benchmark.
+  \item A discussion of agentic intelligence integration.
+\end{enumerate}
+
+The remainder of the chapter is organised as follows. Section~\ref{sec:background}
+reviews relevant prior work. Section~\ref{sec:problem} formally states the problem.
+Section~\ref{sec:dataset} describes the dataset. Section~\ref{sec:methodology} presents
+the proposed architecture. Section~\ref{sec:experiments} reports results.
+Section~\ref{sec:application} describes the application. Section~\ref{sec:agentic}
+situates the work in agentic AI. Section~\ref{sec:conclusion} concludes.

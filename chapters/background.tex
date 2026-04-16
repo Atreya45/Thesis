@@ -1,0 +1,40 @@
+The field of automated misinformation detection has grown substantially over the past
+decade, evolving from simple keyword-matching rules to sophisticated deep learning
+systems capable of capturing nuanced semantic, stylistic, and cross-modal cues. This
+section reviews the most relevant strands of prior work, tracing the progression from
+unimodal text-based approaches through image-based methods to contemporary multimodal
+architectures.
+
+\subsection{Text-Based Fake News Detection}
+
+Early computational approaches to fake news detection treated the problem primarily as
+a text classification task. Potthast et al.\ demonstrated that writing style alone,
+captured through surface features such as sentence length distribution, punctuation
+patterns, and function word frequencies, provides a surprisingly strong signal
+differentiating satire from mainstream journalism~\cite{potthast2018stylometric}. Wang
+introduced the LIAR dataset and showed that hybrid neural architectures outperform
+traditional baselines~\cite{wang2017liar}.
+
+The introduction of transformer-based models represented a major advance. BERT and its
+variants significantly improved performance. DistilBERT, in particular, offers similar
+performance with reduced computational cost~\cite{sanh2019distilbert}.
+
+\subsection{Image-Based Fake News Detection}
+
+Visual misinformation includes manipulated or misleading images. CNN-based methods,
+particularly ResNet-50, are widely used to detect inconsistencies in images.
+
+Metadata analysis and artefact detection further improve detection accuracy by
+identifying editing traces and inconsistencies.
+
+\subsection{Multimodal Approaches}
+
+Multimodal systems combine text and image features. Fakeddit introduced large-scale
+benchmarking for such systems~\cite{nakamura2019fakeddit}.
+
+Recent work shows consistent improvements when combining modalities.
+
+\subsection{Agentic AI and LLMs}
+
+Agentic intelligence involves goal-directed systems that integrate multiple components.
+LLMs can act as perceptual modules within such systems.

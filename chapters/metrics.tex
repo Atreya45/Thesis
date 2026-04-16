@@ -1,0 +1,27 @@
+Performance is measured using four standard binary classification metrics. Let $TP$,
+$TN$, $FP$, and $FN$ denote the counts of true positives, true negatives, false
+positives, and false negatives respectively on the held-out test set.
+
+\textbf{Precision} measures the fraction of items predicted as fake that are genuinely fake:
+
+\begin{equation}
+\text{Precision} = \frac{TP}{TP + FP}
+\end{equation}
+
+\textbf{Recall} measures the fraction of genuinely fake items that are correctly identified:
+
+\begin{equation}
+\text{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+
+\textbf{F1 Score} is the harmonic mean of precision and recall:
+
+\begin{equation}
+\text{F1} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\textbf{Accuracy} measures the overall fraction of correct predictions:
+
+\begin{equation}
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}

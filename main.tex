@@ -1,0 +1,108 @@
+\documentclass[12pt, a4paper]{report}
+
+% ─────────────────────────────────────────────
+%  PACKAGES (same as your original)
+% ─────────────────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\onehalfspacing
+
+% ─────────────────────────────────────────────
+%  TITLE
+% ─────────────────────────────────────────────
+\title{\textbf{Multimodal Fake News Detection Using Deep Learning and Feature Fusion}}
+
+\author{
+Dr.\ Anupam Biswas,
+Amborish Sarmah,
+Nawadeep Atreya,\\
+Subham Majumder,
+Rupam Bhattacharjee,
+Anand Prakash
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+
+\begin{abstract}
+\input{chapters/abstract}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ─────────────────────────────────────────────
+%  CHAPTERS
+% ─────────────────────────────────────────────
+\chapter{Introduction}
+\input{chapters/introduction}
+
+\chapter{Background and Related Work}
+\input{chapters/background}
+
+\chapter{Problem Statement}
+\input{chapters/problem}
+
+\chapter{Dataset Description}
+\input{chapters/dataset}
+
+\chapter{Methodology}
+\input{chapters/methodology}
+
+\chapter{Evaluation Metrics}
+\input{chapters/metrics}
+
+\chapter{Experimental Results}
+\input{chapters/experiments}
+
+\chapter{Application}
+\input{chapters/application}
+
+\chapter{Agentic AI Perspective}
+\input{chapters/agentic}
+
+\chapter{Discussion}
+\input{chapters/discussion}
+
+\chapter{Conclusion}
+\input{chapters/conclusion}
+
+% ─────────────────────────────────────────────
+%  BIBLIOGRAPHY
+% ─────────────────────────────────────────────
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
